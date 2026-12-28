@@ -11,9 +11,12 @@ icon: git-branch
 **流程骨架**来自 Agency Agents 的 `strategy/runbooks/scenario-startup-mvp.md`（NEXUS-Sprint 模式）；
 **执行者**是 `agency-agents/doclens-presets/` 转出的数字员工（拷进 `doclens/employee_presets/` 后在设置页新增即入库）。
 
-加载本技能后，主会话获得 `list_employees`、`dispatch_employee`、`get_assignment`、`wait_assignment`、`stop_assignment`。
-它们不是员工可用工具，不能递归派活。派活的通用纪律（确认可数要求、派活卡、等待与核验、免检规则）
-**沿用 `employee-orchestrator` 技能**——本技能只写这条流水线的领域契约，不重复通用纪律。
+## 先加载 `employee-orchestrator`（硬前置）
+
+派活工具（`list_employees` / `dispatch_employee` / `get_assignment` / `wait_assignment` / `stop_assignment`）
+**只由 `employee-orchestrator` 技能注入**——本技能不注入。动手前先 `load_skill("employee-orchestrator")`，
+否则派不了活。两者分工：`employee-orchestrator` = 派活通用纪律（确认可数要求、派活卡、等待与核验、免检规则）；
+本技能 = 这条流水线的领域契约（阶段、员工、质量门、task 模板）。通用纪律不在本文重复。
 
 **先 `read_file` 读 `references/pipeline.md`**（本技能目录下）——阶段定义、入参自检、task 合同模板、失败处置全在那里。
 本文只给流程图、决策点与边界。
