@@ -30,11 +30,11 @@
 ## 产物路径：按会话聚簇，两种写法
 
 从主会话编排派活时（`origin_scope = session:<本会话 id>`），产物目录是
-**`员工产物/<员工>/_pipelines/<本会话 id>/<员工名>/<request_id>/`**——同一流水线各员工的产物按员工名并列在本会话目录下（ADR-0140）。
+**`员工产物/<本会话 id>/<员工名>/<request_id>/`**（一个会话目录 = 一次流水线，不随员工的 artifact_root）——同一流水线各员工的产物按员工名并列在本会话目录下（ADR-0140）。
 
 下游 task 里给上游路径，两种写法都可以：
 1. **绝对路径**（最稳）：从 `dispatch_employee` 返回的 `artifact_dir` 取，原样写进 task。
-2. **会话相对描述**：告诉下游「上游产物在 `<artifact_root>/_pipelines/<会话 id>/竞品分析师/mvp-n1-market/`」——员工自己拼。适合 task 模板化；会话 id 从本会话的派活返回（`origin_scope` 字段）取。
+2. **会话相对描述**：告诉下游「上游产物在 `员工产物/<会话 id>/竞品分析师/mvp-n1-market/`」——员工自己拼。适合 task 模板化；会话 id 从本会话的派活返回（`origin_scope` 字段）取。
 
 **优先用 1**；`request_id` 要起得有语义（`mvp-n1-market` 而非 `step1`），因为它是目录名。
 
