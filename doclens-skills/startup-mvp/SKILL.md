@@ -92,6 +92,7 @@ Agency 原 runbook 是 `spec→tasks` 与架构**并行**（Day 1–2），改�
 | `{spec_path}` 规格 / PRD 绝对路径 | 用户指定。**没有规格不进阶段 1**——派阶段 -0.25 产品规格师产出（它需要想法 + 上游报告），或让用户口述后写成 `规格.md` |
 | `{project_dir}` 代码落地目录 | 用户指定；空目录 = 从零建 |
 | `{tech_stack}` 前端 / 后端 / 部署 | 规格写了照规格，没写**必问** |
+| `{design_contract}` 设计契约 `DESIGN.md` 路径 | 有前端界面时**必传**给前端架构师 / 前端开发 / 代码评审。默认用 `doclens/web_v2/frontend/docs/DESIGN.md`（读绝对路径）；用户给了别的 DESIGN.md 用用户的 |
 | `{scope}` 本轮范围 | 用户定；默认 = 冲刺规划员按 MoSCoW 的 Must + Should |
 | `{stop_at}` 走到哪个阶段停 | 用户说「只做到 X」时解析（见上表）；没说 → 默认到阶段 5；有歧义必问 |
 | `{with_brand}` `{with_growth}` | 用户定；默认不要 |

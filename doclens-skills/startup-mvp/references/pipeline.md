@@ -167,6 +167,7 @@ dispatch_employee(employee_id=<后端架构师>, request_id="mvp-1b-backend", re
 dispatch_employee(employee_id=<前端架构师>, request_id="mvp-1c-frontend", requirements=[], task="""
 按规格设计前端架构。
 规格：{spec_path}　品牌规范：<路径；没派品牌则写「无——品牌相关进待澄清」>
+设计契约 DESIGN.md：{design_contract}——token 的值必须从契约取（colors / typography / spacing / rounded / components），禁自创色值、禁 SystemColors 主色板。
 技术栈：{前端部分}
 产物：前端架构方案.md——信息架构 / 设计 token 规范 / 布局与响应式 / 组件分层 / 可访问性基线 / 实现优先级。
 不写整段 CSS；导航 ≤7 项；WCAG 2.1 AA 指标具体。""")
@@ -217,10 +218,12 @@ dispatch_employee(employee_id=<前端开发>, request_id="mvp-4a-frontend", requ
     "npm run build 与 npm run lint 通过，实现说明贴真实输出",
     "冲刺计划本轮的前端任务全部实现，实现说明逐条对应任务编号",
     "改动只在 {project_dir}/<前端目录> 下，git status 无任务外文件",
-    "评审验证命令：npm run build && npm run lint",
+    "评审验证命令：npm run build && npm run lint（或项目 build 脚本）",
+    "视觉自检截图在产物目录且通过 inspect_image 自查；主色板不用 SystemColors",
   ],
   task="""按前端架构方案实现本轮冲刺的前端任务。
 架构方案：<路径>　冲刺计划：<路径>　任务清单：<路径>
+设计契约 DESIGN.md：{design_contract}——先读契约 frontmatter，让项目 token 值对齐契约；实现后按技能「视觉自检」起应用截图 + inspect_image 自查。
 项目目录：{project_dir}/<前端目录>——先读 package.json / lint 配置 / 既有组件，照既有约定写。
 本轮只做冲刺计划里的前端任务；范围外的不做。
 交付：项目内源码改动 + 产物目录的 实现说明.md（逐文件申报）。""")
@@ -259,6 +262,7 @@ dispatch_employee(employee_id=<代码评审员>, request_id="mvp-5-review", requ
   task="""评审本轮实现。
 范围：{project_dir}——git diff 看本轮改动（或 git log <起始 commit>..HEAD）。
 上游实现说明：<前端 / 后端的 实现说明.md 路径>——作为索引，但你评的是代码。
+设计契约 DESIGN.md：{design_contract}——前端相关改动请对照契约与截图评。
 只读评审，不改源码。产物：代码评审.md。""")
 ```
 
