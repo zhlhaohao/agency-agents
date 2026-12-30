@@ -296,7 +296,28 @@ dispatch_employee(employee_id=<验收测试员>, request_id="mvp-5b-qa", require
 
 **→ 质量门 B：代码评审 Blocker + 验收报告（失败 / 未测 / 截图路径）一起呈用户。**
 
-### 阶段 6 发布准备（可选）
+### 阶段 6 发布准备：打包安装程序（桌面软件默认派 DevOps）+ 安装验收
+
+桌面可执行软件通过质量门 B 后，进阶段 6 时先派 **DevOps 工程师**打安装包（云服务项目有运维方案需求也可并派运维规划师写文档）：
+
+```
+dispatch_employee(employee_id=<DevOps 工程师>, request_id="mvp-6-package", requirements=[],
+  acceptance_criteria=[
+    "项目内安装包脚本与一键打包入口（installer/*.iss 与 eng/package.cmd）已入库",
+    "dist/ 下真实生成 Setup.exe（或任务指定的 .msi），文件头与大小合理、本地试装到临时目录验证通过",
+    "自包含发布（或任务书指定的模式）；README 补「安装与卸载」说明",
+  ],
+  task="""为项目制作 Windows 安装程序。
+项目目录：{project_dir}　可执行项目入口：<如 src/DesktopShell/xxx.csproj>
+发布模式：<用户指定；未指定写「自包含 self-contained」>　打包格式：{用户偏好；未指定写「Setup.exe（Inno Setup 6）」}
+要求：写 installer/*.iss（路径参数化、开始菜单快捷方式、可选桌面任务、卸载默认保留用户配置）与 eng/package.cmd；
+本机缺 Inno Setup 时按工作技能规则静默安装官方版本或如实说明，绝不伪造二进制。
+本地实跑一次打包脚本生成产物并做临时目录试装验证。交付：项目内脚本文件 + dist/ 产物路径 + 实现说明.md。""")
+```
+
+**安装验收（紧跟打包）**：派验收测试员做真机安装与卸载验收——安装到临时目录（或隔离环境）→ 从开始菜单 / 安装目录启动软件确认能运行 → 卸载 → 检查卸载无程序残留且**用户个人配置未被误删**。
+
+### 阶段 6 发布准备（可选）（云运维文档，按需）
 
 ```
 dispatch_employee(employee_id=<运维规划师>, request_id="mvp-6-infra", requirements=[], task="""
@@ -305,7 +326,7 @@ dispatch_employee(employee_id=<运维规划师>, request_id="mvp-6-infra", requi
 产物：运维方案.md。只出方案不执行。""")
 ```
 
-验收测试员 / 性能测试员若未安装则跳过，派活卡写明。**流水线截止在「发布准备」**——员工不部署，上线是用户的事。
+验收测试员 / 性能测试员若未安装则跳过，派活卡写明。**流水线截止在「打出可分发安装包并完成安装验收」**——员工不部署到公网、不做上线，分发与上线是用户的事。
 
 ### 阶段 7 增长（可选，用户要才派）
 
