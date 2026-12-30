@@ -244,13 +244,18 @@ dispatch_employee(employee_id=<后端开发>, request_id="mvp-4b-backend", requi
 
 dispatch_employee(employee_id=<DevOps 工程师>, request_id="mvp-4c-devops", requirements=[],
   acceptance_criteria=[
-    "CI 配置无明文密钥；发布阶段有手动批准门",
-    "本地验证命令通过（docker build / terraform validate / yaml 语法——任务书点名）",
-    "不执行部署、不操作真实云资源",
+    "项目根 README.md 与 AGENTS.md 已写齐，README 里的构建/测试/启动命令与项目实际脚本一致且能跑通",
+    "若写 CI 配置：无明文密钥，发布阶段（若有）有手动批准门",
+    "不执行部署、不操作真实云资源；任务未要求时不强加 Docker / K8s 文件",
   ],
-  task="""为项目搭建 CI/CD 配置与部署脚本。
-架构方案：<路径>　项目目录：{project_dir}　部署目标：{部署部分}
-只写配置与脚本，不执行部署。交付：配置文件 + 实现说明.md。""")
+  task="""为本仓库交付工程底座与必要的 CI 配置。
+规格：{spec_path}　架构方案：<路径>　任务清单：<路径>
+项目目录：{project_dir}　部署目标：{部署部分；本地桌面工具写「本地应用，无云部署」}
+工作范围：
+1. **仓库底座（必写）**：项目根 README.md（定位 / 运行环境前置如 .NET 8 SDK / **真实构建·测试·启动命令**（读 eng/ 或 package.json 核实并实跑验证）/ 配置说明与 Key 怎么填 / 目录结构）与 AGENTS.md（目录模块地图、模块边界与禁区（如 UI 禁 DllImport / 禁直接联网）、必跑验证命令、编码纪律）；核对 .gitignore 覆盖构建产物与密钥配置。
+2. **CI / 构建脚本**（按部署目标：云 / 服务部署写 CI/CD；本地桌面工具若已有本地 build/test/lint 脚本则不重复建，若缺则补齐）。
+
+只写配置、脚本与文档，不执行部署。交付：项目文件 + 实现说明.md。""")
 ```
 
 ### 阶段 5 代码评审与端到端验收（两路并行）
@@ -283,6 +288,7 @@ dispatch_employee(employee_id=<验收测试员>, request_id="mvp-5b-qa", require
 上游实现说明：<前端 / 后端的 实现说明.md 路径>（作索引，结论以你实测为准）
 测试凭据 / 环境：<给了可用 API Key 路径或环境变量名就写（不要写明文 key）；没给写「未提供外部凭据——需凭据的用例标阻塞，本地 UI / 交互 / 取消关闭照常测」>
 
+新增第一步「照 README 验证可交接性」：先 read_file 项目根 README.md，**严格照 README「快速开始 / 构建」节写的命令**去构建并启动软件——若照 README 跑不起来，记一条缺陷（文档与代码不符，影响交接）；
 要求：每个用例截图放 evidence/ 并配行为断言（窗口句柄 / 配置文件内容 / 进程状态）；
 结论只能是 READY（零失败零未测）/ NEEDS WORK（有失败）/ NOT DETERMINED（有未测或阻塞）。
 测完关闭你拉起的被测进程（除非注明留给用户看）。""")
